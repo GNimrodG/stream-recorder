@@ -8,6 +8,9 @@ export async function register() {
     return;
   }
 
+  const { installContentLengthPassthrough } = await import("@/lib/contentLength");
+  installContentLengthPassthrough();
+
   const { ensureAppRuntimeInitialized } = await import("@/lib/runtime");
   ensureAppRuntimeInitialized();
 }

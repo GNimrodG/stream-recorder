@@ -6,6 +6,7 @@ import { spawn } from "node:child_process";
 import { RecordingManager } from "@/lib/RecordingManager";
 import { loadSettings } from "@/lib/settings";
 import { buildFFmpegArgsForPreview } from "@/lib/ffmpeg";
+import { contentLengthHeaders } from "@/lib/contentLength";
 
 export const runtime = "nodejs";
 
@@ -193,7 +194,7 @@ const streamFile = (file: string, request: NextRequest) => {
       headers: {
         "Content-Range": `bytes ${start}-${end}/${fileSize}`,
         "Accept-Ranges": "bytes",
-        "Content-Length": chunkSize.toString(),
+        ...contentLengthHeaders(chunkSize),
         "Content-Type": contentType,
       },
     });
@@ -236,7 +237,7 @@ const streamFile = (file: string, request: NextRequest) => {
   return new NextResponse(stream, {
     headers: {
       "Content-Type": contentType,
-      "Content-Length": fileSize.toString(),
+      ...contentLengthHeaders(fileSize),
       "Accept-Ranges": "bytes",
     },
   });

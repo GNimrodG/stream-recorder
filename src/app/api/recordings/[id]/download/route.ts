@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRecordingById } from "@/lib/recordings";
 import { resolveMergedRecordingOutputPath } from "@/lib/recordingFiles";
+import { contentLengthHeaders } from "@/lib/contentLength";
 import fs from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
@@ -55,7 +56,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     headers: {
       "Content-Type": "video/mp4",
       "Content-Disposition": `attachment; filename="${fileName}"`,
-      "Content-Length": stat.size.toString(),
+      ...contentLengthHeaders(stat.size),
     },
   });
 }
