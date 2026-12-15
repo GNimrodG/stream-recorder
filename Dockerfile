@@ -93,5 +93,8 @@ USER nextjs
 
 EXPOSE 3000
 
+# Container health: polled by Docker
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 --start-interval=5s --start-period=1m CMD curl -fs -o /dev/null http://127.0.0.1:3000/ || exit 1
+
 CMD ["node", "server.js"]
 
